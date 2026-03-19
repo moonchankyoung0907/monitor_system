@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mysql --version 2>/dev/null && php --version 2>/dev/null | head -1 && apache2 -v 2>/dev/null | head -1 && python3 --version 2>/dev/null)",
+      "Bash(mysql -u root -e \"\nCREATE DATABASE IF NOT EXISTS monitor_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;\nUSE monitor_db;\nCREATE TABLE IF NOT EXISTS sensor_data \\(\n    id INT AUTO_INCREMENT PRIMARY KEY,\n    temperature FLOAT NOT NULL,\n    humidity FLOAT NOT NULL,\n    cpu_usage FLOAT NOT NULL,\n    timestamp DATETIME DEFAULT CURRENT_TIMESTAMP,\n    INDEX idx_timestamp \\(timestamp\\)\n\\);\nCREATE USER IF NOT EXISTS 'monitor_user'@'localhost' IDENTIFIED BY 'Monitor@2026!';\nGRANT ALL PRIVILEGES ON monitor_db.* TO 'monitor_user'@'localhost';\nFLUSH PRIVILEGES;\nSELECT 'DB 설정 완료' AS status;\n\" 2>&1)",
+      "Bash(sudo mysql -e \"\nCREATE DATABASE IF NOT EXISTS monitor_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;\nUSE monitor_db;\nCREATE TABLE IF NOT EXISTS sensor_data \\(\n    id INT AUTO_INCREMENT PRIMARY KEY,\n    temperature FLOAT NOT NULL,\n    humidity FLOAT NOT NULL,\n    cpu_usage FLOAT NOT NULL,\n    timestamp DATETIME DEFAULT CURRENT_TIMESTAMP,\n    INDEX idx_timestamp \\(timestamp\\)\n\\);\nCREATE USER IF NOT EXISTS 'monitor_user'@'localhost' IDENTIFIED BY 'Monitor@2026!';\nGRANT ALL PRIVILEGES ON monitor_db.* TO 'monitor_user'@'localhost';\nFLUSH PRIVILEGES;\nSELECT 'DB 설정 완료' AS status;\n\" 2>&1)",
+      "Bash(mysql -u root -ppassworld123 -e \"SELECT 'connected' AS status;\" 2>&1)",
+      "Bash(chmod +x /home/mck/monitor-project/setup.sh /home/mck/monitor-project/injector.py)",
+      "Bash(systemctl is-active apache2 2>/dev/null && curl -s -o /dev/null -w \"%{http_code}\" http://localhost/monitor/ 2>/dev/null || echo \"apache_check_failed\")",
+      "Bash(python3 -c \"import mysql.connector; print\\('mysql-connector OK'\\)\" 2>/dev/null || echo \"MISSING: pip3 install mysql-connector-python\")",
+      "Bash(bash setup.sh 2>&1)"
+    ]
+  }
+}
